@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Learning Assistant | BaseSmart AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navigation a {
+            background: #172554;
+            color: #38BDF8;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+
+        .ai-box {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 35px;
+            border-radius: 20px;
+            background: #111C30;
+            border: 1px solid #334155;
+        }
+
+        .ai-box h2 {
+            color: #38BDF8;
+        }
+
+        .ai-button {
+            background: #8B5CF6;
+            color: white;
+        }
+
+        .ai-button:hover {
+            background: #7C3AED;
+        }
+
+        .prediction-box {
+            background: #0B1120;
+            border: 2px solid #8B5CF6;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .prediction-level {
+            font-size: 36px;
+            color: #A78BFA;
+            font-weight: bold;
+            margin: 25px 0;
+        }
+
+        .model-info {
+            background: #172554;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .model-info h3 {
+            color: #38BDF8;
+        }
+
+        #error-message {
+            color: #F87171;
+            font-weight: bold;
+        }
+
+        #data-source {
+            color: #4ADE80;
+        }
+
+        #prediction-notice {
+            color: #FBBF24;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 480px) {
+
+            .ai-box {
+                padding: 20px;
+            }
+
+            .prediction-level {
+                font-size: 28px;
+            }
+
+        }
+
+    </style>
+
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/final_ui.css') }}">
+
+</head>
+
+<body>
+{% include 'navigation.html' %}
+
+
+<div class="container">
+
+    
+
+    <header class="hero">
+
+        <h1>AI Learning Assistant</h1>
+
+        <p>
+            Discover your recommended learning level
+            using Machine Learning.
+        </p>
+
+    </header>
+
+    <div class="ai-box">
+
+        <h2>Student Performance Analysis</h2>
+
+        <p>
+            Load your latest quiz results or enter
+            sample performance data.
+        </p>
+
+        <button onclick="loadLatestQuiz()">
+
+            Load Latest Quiz Results
+
+        </button>
+
+        <p id="data-source"></p>
+
+
+        <form id="ai-form">
+
+            <div class="input-group">
+
+                <label for="difficulty">
+
+                    Quiz Difficulty
+
+                </label>
+
+                <select id="difficulty">
+
+                    <option value="Beginner">
+
+                        Beginner
+
+                    </option>
+
+                    <option value="Intermediate">
+
+                        Intermediate
+
+                    </option>
+
+                    <option value="Advanced">
+
+                        Advanced
+
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="accuracy">
+
+                    Accuracy (%)
+
+                </label>
+
+                <input type="number"
+                       id="accuracy"
+                       min="0"
+                       max="100"
+                       step="any"
+                       required
+                       placeholder="Example: 80">
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="average-time">
+
+                    Average Response Time (seconds)
+
+                </label>
+
+                <input type="number"
+                       id="average-time"
+                       min="0"
+                       step="any"
+                       required
+                       placeholder="Example: 18">
+
+            </div>
+
+            <button type="submit"
+                    class="ai-button"
+                    id="predict-button">
+
+                Analyse Performance with AI
+
+            </button>
+
+        </form>
+
+        <p id="error-message"></p>
+
+
+        <!-- AI PREDICTION RESULT -->
+
+        <div class="prediction-box"
+             id="prediction-box"
+             hidden>
+
+            <h2>AI Recommended Learning Level</h2>
+
+            <div id="prediction-level"
+                 class="prediction-level">
+
+                -
+
+            </div>
+
+            <p id="recommendation"></p>
+
+            <p id="prediction-notice"></p>
+
+            <button onclick="window.location.href='/quiz'">
+
+                Continue to Quiz
+
+            </button>
+
+        </div>
+
+
+        <div class="model-info">
+
+            <h3>How Does the AI Work?</h3>
+
+            <p>
+                BaseSmart AI uses a Decision Tree
+                Classifier trained with 500 synthetic
+                student performance records.
+            </p>
+
+            <p>
+                The model analyses quiz difficulty,
+                accuracy and average response time
+                to recommend a suitable learning level.
+            </p>
+
+            <p>
+                This is a prototype recommendation,
+                not a formal assessment of student ability.
+            </p>
+
+        </div>
+
+    </div>
+
+    <footer>
+
+        <h3>BaseSmart AI</h3>
+
+        <p>Introduction to Artificial Intelligence</p>
+
+        <p>BNR28402 | UTHM</p>
+
+    </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/ai.js') }}">
+</script>
+
+</body>
+
+</html>

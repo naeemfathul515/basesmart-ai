@@ -1,0 +1,36 @@
+Test Case,Expected Result,Actual Result,Status
+Access /,True,True,PASS
+Access /simulator,True,True,PASS
+Access /quiz,True,True,PASS
+Access /ai,True,True,PASS
+Access /dashboard,True,True,PASS
+Access /learn,True,True,PASS
+Convert 1010 from Base 2,"(200, {'binary': '1010', 'octal': '12', 'decimal': '10', 'hexadecimal': 'A'})","(200, {'binary': '1010', 'decimal': '10', 'hexadecimal': 'A', 'octal': '12'})",PASS
+Convert 1111 from Base 2,"(200, {'binary': '1111', 'octal': '17', 'decimal': '15', 'hexadecimal': 'F'})","(200, {'binary': '1111', 'decimal': '15', 'hexadecimal': 'F', 'octal': '17'})",PASS
+Convert 77 from Base 8,"(200, {'binary': '111111', 'octal': '77', 'decimal': '63', 'hexadecimal': '3F'})","(200, {'binary': '111111', 'decimal': '63', 'hexadecimal': '3F', 'octal': '77'})",PASS
+Convert 25 from Base 10,"(200, {'binary': '11001', 'octal': '31', 'decimal': '25', 'hexadecimal': '19'})","(200, {'binary': '11001', 'decimal': '25', 'hexadecimal': '19', 'octal': '31'})",PASS
+Convert FF from Base 16,"(200, {'binary': '11111111', 'octal': '377', 'decimal': '255', 'hexadecimal': 'FF'})","(200, {'binary': '11111111', 'decimal': '255', 'hexadecimal': 'FF', 'octal': '377'})",PASS
+Convert 2AF from Base 16,"(200, {'binary': '1010101111', 'octal': '1257', 'decimal': '687', 'hexadecimal': '2AF'})","(200, {'binary': '1010101111', 'decimal': '687', 'hexadecimal': '2AF', 'octal': '1257'})",PASS
+Convert 0 from Base 10,"(200, {'binary': '0', 'octal': '0', 'decimal': '0', 'hexadecimal': '0'})","(200, {'binary': '0', 'decimal': '0', 'hexadecimal': '0', 'octal': '0'})",PASS
+Convert 00001010 from Base 2,"(200, {'binary': '1010', 'octal': '12', 'decimal': '10', 'hexadecimal': 'A'})","(200, {'binary': '1010', 'decimal': '10', 'hexadecimal': 'A', 'octal': '12'})",PASS
+Reject invalid input '102' Base 2,400,400,PASS
+Reject invalid input '89' Base 8,400,400,PASS
+Reject invalid input 'G5' Base 16,400,400,PASS
+Reject invalid input 'ABC' Base 10,400,400,PASS
+Reject invalid input '' Base 10,400,400,PASS
+Reject invalid input '-25' Base 10,400,400,PASS
+Reject invalid input '12.5' Base 10,400,400,PASS
+Reject invalid input '101' Base 3,400,400,PASS
+Octal 77 place-value calculation,63,63,PASS
+Decimal 25 repeated division to binary,11001,11001,PASS
+Detect number base for 1010,"{'Binary': True, 'Octal': True, 'Decimal': True, 'Hexadecimal': True}","{'Binary': True, 'Decimal': True, 'Hexadecimal': True, 'Octal': True}",PASS
+Detect number base for 777,"{'Binary': False, 'Octal': True, 'Decimal': True, 'Hexadecimal': True}","{'Binary': False, 'Decimal': True, 'Hexadecimal': True, 'Octal': True}",PASS
+Detect number base for 928,"{'Binary': False, 'Octal': False, 'Decimal': True, 'Hexadecimal': True}","{'Binary': False, 'Decimal': True, 'Hexadecimal': True, 'Octal': False}",PASS
+Detect number base for A3F,"{'Binary': False, 'Octal': False, 'Decimal': False, 'Hexadecimal': True}","{'Binary': False, 'Decimal': False, 'Hexadecimal': True, 'Octal': False}",PASS
+Detect number base for XYZ,"{'Binary': False, 'Octal': False, 'Decimal': False, 'Hexadecimal': False}","{'Binary': False, 'Decimal': False, 'Hexadecimal': False, 'Octal': False}",PASS
+AI prediction integration - Beginner,True,True,PASS
+AI prediction integration - Intermediate,True,True,PASS
+AI prediction integration - Advanced,True,True,PASS
+Reject accuracy above 100%,400,400,PASS
+Reject negative response time,400,400,PASS
+Reject invalid difficulty,400,400,PASS
