@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Performance Dashboard | BaseSmart AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navigation a {
+            background: #172554;
+            color: #38BDF8;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin: 35px 0;
+        }
+
+        .stat-card {
+            background: #111C30;
+            border: 1px solid #334155;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .stat-card h2 {
+            color: #38BDF8;
+            font-size: 35px;
+            margin-bottom: 5px;
+        }
+
+        .dashboard-panel {
+            background: #111C30;
+            border: 1px solid #334155;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            min-width: 0;
+        }
+
+        .dashboard-panel h2 {
+            color: #38BDF8;
+        }
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .ai-panel {
+            border: 2px solid #8B5CF6;
+        }
+
+        .ai-level {
+            color: #A78BFA;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .weak-topic {
+            color: #FBBF24;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .chart-row {
+            text-align: left;
+            margin: 25px 0;
+        }
+
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .chart-track {
+            background: #334155;
+            height: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .chart-bar {
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                #38BDF8,
+                #8B5CF6
+            );
+            border-radius: 8px;
+        }
+
+        .empty-state {
+            background: #111C30;
+            border: 1px solid #334155;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .action-link {
+            display: inline-block;
+            text-decoration: none;
+            background: #38BDF8;
+            color: #0B1120;
+            font-weight: bold;
+            border-radius: 10px;
+            padding: 15px 25px;
+            margin-top: 15px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 800px) {
+
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .analysis-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .stats-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .dashboard-panel {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/final_ui.css') }}">
+
+</head>
+
+<body>
+{% include 'navigation.html' %}
+
+
+<div class="container">
+
+    
+
+    <header class="hero">
+
+        <h1>Performance Dashboard</h1>
+
+        <p>
+            Track your progress and discover
+            how you can improve.
+        </p>
+
+    </header>
+
+
+    <!-- EMPTY STATE -->
+
+    <div class="empty-state"
+         id="empty-state"
+         hidden>
+
+        <h2>No Quiz Records Yet</h2>
+
+        <p>
+            Complete your first quiz to view
+            your learning performance.
+        </p>
+
+        <a class="action-link" href="/quiz">
+
+            Start Quiz
+
+        </a>
+
+    </div>
+
+
+    <!-- DASHBOARD CONTENT -->
+
+    <div id="dashboard-content" hidden>
+
+
+        <!-- STATISTICS CARDS -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <p>Quizzes Completed</p>
+
+                <h2 id="total-quizzes">0</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Questions Answered</p>
+
+                <h2 id="total-questions">0</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Overall Accuracy</p>
+
+                <h2 id="overall-accuracy">0%</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Correct Answers</p>
+
+                <h2 id="total-correct"
+                    style="color: #4ADE80;">0</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Incorrect Answers</p>
+
+                <h2 id="total-incorrect"
+                    style="color: #F87171;">0</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Average Response Time</p>
+
+                <h2 id="average-time">0s</h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- LEARNING PROGRESS -->
+
+        <div class="dashboard-panel">
+
+            <h2>Learning Progress</h2>
+
+            <p>
+                Accuracy from your latest 10 quiz sessions.
+                Each session may have a different difficulty.
+            </p>
+
+            <div id="progress-chart"></div>
+
+        </div>
+
+
+        <!-- LEARNING ANALYSIS -->
+
+        <div class="analysis-grid">
+
+            <div class="dashboard-panel">
+
+                <h2>Topic to Improve</h2>
+
+                <p id="weak-topic"
+                   class="weak-topic">
+
+                    -
+
+                </p>
+
+                <p id="weak-description"></p>
+
+                <a class="action-link" href="/">
+
+                    Review Number Bases
+
+                </a>
+
+            </div>
+
+
+            <div class="dashboard-panel ai-panel">
+
+                <h2>AI Learning Recommendation</h2>
+
+                <p>Based on your latest completed quiz.</p>
+
+                <p class="ai-level"
+                   id="ai-level">
+
+                    Analysing...
+
+                </p>
+
+                <p id="ai-recommendation"></p>
+
+                <p id="ai-notice"></p>
+
+                <a class="action-link" href="/ai">
+
+                    Open AI Assistant
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUIZ HISTORY -->
+
+        <div class="dashboard-panel">
+
+            <h2>Quiz History</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Date</th>
+
+                            <th>Difficulty</th>
+
+                            <th>Score</th>
+
+                            <th>Accuracy</th>
+
+                            <th>Avg. Time</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="history-table">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <p>
+            Your learning history is stored locally
+            in this browser.
+        </p>
+
+    </div>
+
+    <footer>
+
+        <h3>BaseSmart AI</h3>
+
+        <p>Introduction to Artificial Intelligence</p>
+
+        <p>BNR28402 | UTHM</p>
+
+    </footer>
+
+</div>
+
+<script src="{{
+    url_for('static', filename='js/dashboard.js')
+}}">
+</script>
+
+</body>
+
+</html>

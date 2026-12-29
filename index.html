@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BaseSmart AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/final_ui.css') }}">
+
+</head>
+
+<body>
+{% include 'navigation.html' %}
+
+
+    <div class="container">
+
+        <!-- WEBSITE HEADER -->
+
+        <header class="hero">
+
+            <span class="badge">AI-POWERED LEARNING PROJECT</span>
+
+            <h1>BaseSmart AI</h1>
+
+            <h2>Intelligent Number Base Converter</h2>
+
+            <p>Explore Mathematics. Understand Technology.</p>
+
+        </header>
+
+
+        <!-- SMART NUMBER BASE CONVERTER -->
+
+        <div class="converter-box">
+
+            <h2>Smart Number Base Converter</h2>
+
+            <p>Enter a number and select its original base.</p>
+
+            <div class="input-group">
+
+                <label for="number">Enter Number</label>
+
+                <input type="text"
+                       id="number"
+                       maxlength="64"
+                       placeholder="Example: 1010">
+
+            </div>
+
+            <div class="input-group">
+
+                <label for="base">Select Number Base</label>
+
+                <select id="base">
+
+                    <option value="2">Binary (Base 2)</option>
+
+                    <option value="8">Octal (Base 8)</option>
+
+                    <option value="10">Decimal (Base 10)</option>
+
+                    <option value="16">Hexadecimal (Base 16)</option>
+
+                </select>
+
+            </div>
+
+            <button onclick="convertNumber()">
+
+                Convert Number
+
+            </button>
+
+            <button class="reset-button"
+                    onclick="resetConverter()">
+
+                Reset
+
+            </button>
+
+            <p id="error-message"></p>
+
+        </div>
+
+
+        <!-- CONVERSION RESULTS -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Binary</h3>
+
+                <p>Base 2</p>
+
+                <h2 id="binary">-</h2>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Octal</h3>
+
+                <p>Base 8</p>
+
+                <h2 id="octal">-</h2>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Decimal</h3>
+
+                <p>Base 10</p>
+
+                <h2 id="decimal">-</h2>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Hexadecimal</h3>
+
+                <p>Base 16</p>
+
+                <h2 id="hexadecimal">-</h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- STEP-BY-STEP MATHEMATICAL SOLUTION -->
+
+        <div class="solution-box"
+             id="solution-box"
+             hidden>
+
+            <span class="badge">
+
+                MATHEMATICAL EXPLANATION
+
+            </span>
+
+            <h2>Step-by-Step Solution</h2>
+
+            <p>Learn how the conversion is calculated.</p>
+
+            <div class="solution-content"
+                 id="solution-content">
+
+            </div>
+
+        </div>
+
+
+        <!-- NUMBER BASE DETECTOR -->
+
+        <div class="detector-box">
+
+            <span class="badge">SMART DETECTION</span>
+
+            <h2>Number Base Detector</h2>
+
+            <p>
+                Discover which number bases are valid
+                for your input.
+            </p>
+
+            <div class="input-group">
+
+                <label for="detect-number">
+
+                    Enter Any Number
+
+                </label>
+
+                <input type="text"
+                       id="detect-number"
+                       maxlength="64"
+                       placeholder="Example: A3F">
+
+            </div>
+
+            <button onclick="detectBase()">
+
+                Detect Number Base
+
+            </button>
+
+            <div id="detector-results"
+                 class="detector-results">
+
+            </div>
+
+            <p id="detector-message"></p>
+
+        </div>
+
+
+        <!-- WEBSITE FOOTER -->
+
+        <footer>
+
+            <h3>BaseSmart AI</h3>
+
+            <p>Discovering Everyday Mathematics Through AI-Powered Applications</p>
+
+            <p>Introduction to Artificial Intelligence | BNR28402</p>
+
+            <p>Universiti Tun Hussein Onn Malaysia (UTHM)</p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='js/script.js') }}">
+    </script>
+
+</body>
+
+</html>

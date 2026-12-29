@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Learning Notes | BaseSmart AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/final_ui.css') }}">
+
+</head>
+
+<body>
+
+{% include 'navigation.html' %}
+
+<div class="container">
+
+    <header class="hero">
+
+        <h1>Learning Notes</h1>
+
+        <p>
+            Understand number bases and discover
+            their applications in digital technology.
+        </p>
+
+    </header>
+
+    <div class="learn-grid">
+
+        <section class="learn-panel full">
+
+            <h2>Introduction to Number Bases</h2>
+
+            <p>
+                A number base determines which digits
+                are used to represent a number and
+                the value of each digit's position.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Number System</th>
+                            <th>Base</th>
+                            <th>Valid Digits</th>
+                            <th>Example</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Binary</td>
+                            <td>2</td>
+                            <td>0–1</td>
+                            <td>1010</td>
+                        </tr>
+
+                        <tr>
+                            <td>Octal</td>
+                            <td>8</td>
+                            <td>0–7</td>
+                            <td>12</td>
+                        </tr>
+
+                        <tr>
+                            <td>Decimal</td>
+                            <td>10</td>
+                            <td>0–9</td>
+                            <td>10</td>
+                        </tr>
+
+                        <tr>
+                            <td>Hexadecimal</td>
+                            <td>16</td>
+                            <td>0–9, A–F</td>
+                            <td>A</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <section class="learn-panel">
+
+            <h2>Convert to Decimal</h2>
+
+            <p>
+                Multiply each digit by its place value
+                and add all the values together.
+            </p>
+
+            <div class="math-example">
+
+                1011<sub>2</sub>
+
+                = (1 × 2<sup>3</sup>)
+                + (0 × 2<sup>2</sup>)
+                + (1 × 2<sup>1</sup>)
+                + (1 × 2<sup>0</sup>)
+
+                <br><br>
+
+                = 8 + 0 + 2 + 1
+
+                <br><br>
+
+                = <strong>11<sub>10</sub></strong>
+
+            </div>
+
+        </section>
+
+
+        <section class="learn-panel">
+
+            <h2>Convert from Decimal</h2>
+
+            <p>
+                Divide repeatedly by the target base.
+                Read the remainders from bottom to top.
+            </p>
+
+            <div class="math-example">
+
+                25 ÷ 2 = 12 remainder 1<br>
+
+                12 ÷ 2 = 6 remainder 0<br>
+
+                6 ÷ 2 = 3 remainder 0<br>
+
+                3 ÷ 2 = 1 remainder 1<br>
+
+                1 ÷ 2 = 0 remainder 1
+
+                <br><br>
+
+                Answer:
+
+                <strong>11001<sub>2</sub></strong>
+
+            </div>
+
+        </section>
+
+
+        <section class="learn-panel">
+
+            <h2>Real-Life Applications</h2>
+
+            <ul>
+
+                <li>
+                    Binary represents digital information.
+                </li>
+
+                <li>
+                    Computers use binary to process data.
+                </li>
+
+                <li>
+                    Hexadecimal represents digital colours.
+                </li>
+
+                <li>
+                    Text can be encoded into binary bytes.
+                </li>
+
+                <li>
+                    Octal provides a shorter
+                    representation of binary values.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <section class="learn-panel">
+
+            <h2>Artificial Intelligence</h2>
+
+            <p>
+                BaseSmart AI uses supervised
+                Machine Learning with a
+                Decision Tree Classifier.
+            </p>
+
+            <h3>AI Inputs</h3>
+
+            <ul>
+
+                <li>Quiz difficulty</li>
+
+                <li>Answer accuracy</li>
+
+                <li>Average response time</li>
+
+            </ul>
+
+            <h3>AI Output</h3>
+
+            <p>
+                Recommended Beginner, Intermediate
+                or Advanced learning level.
+            </p>
+
+        </section>
+
+
+        <section class="learn-panel full">
+
+            <h2>About This Project</h2>
+
+            <p>
+
+                <strong>Project:</strong>
+
+                BaseSmart AI – Intelligent
+                Number Base Converter
+
+            </p>
+
+            <p>
+
+                <strong>Mathematics Topic:</strong>
+
+                Number Bases
+
+            </p>
+
+            <p>
+
+                <strong>Course:</strong>
+
+                BNR28402 – Introduction to
+                Artificial Intelligence
+
+            </p>
+
+            <p>
+
+                <strong>University:</strong>
+
+                Universiti Tun Hussein Onn Malaysia
+
+            </p>
+
+            <p>
+
+                <strong>Project Objective:</strong>
+
+                To help secondary school students
+                understand number bases through
+                mathematical conversions, digital
+                simulations and Machine Learning
+                recommendations.
+
+            </p>
+
+            <h3>Project Limitations</h3>
+
+            <ul>
+
+                <li>
+                    The converter supports non-negative
+                    whole numbers in four number bases.
+                </li>
+
+                <li>
+                    The AI model uses 500 synthetic
+                    student performance records.
+                </li>
+
+                <li>
+                    AI recommendations are not a formal
+                    assessment of student ability.
+                </li>
+
+                <li>
+                    Quiz history is stored locally
+                    in the user's browser.
+                </li>
+
+            </ul>
+
+        </section>
+
+    </div>
+
+    <footer>
+
+        <h3>BaseSmart AI</h3>
+
+        <p>
+            Discovering Everyday Mathematics
+            Through AI-Powered Applications
+        </p>
+
+        <p>BNR28402 | UTHM</p>
+
+    </footer>
+
+</div>
+
+</body>
+
+</html>

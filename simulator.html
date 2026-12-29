@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Digital World Simulator | BaseSmart AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .simulator-card {
+            min-width: 0;
+            background: #111C30;
+            border: 1px solid #334155;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: left;
+        }
+
+        .simulator-card h2 {
+            color: #38BDF8;
+        }
+
+        .output {
+            background: #0B1120;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            color: #4ADE80;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+            min-height: 60px;
+        }
+
+        .colour-preview {
+            height: 100px;
+            border-radius: 10px;
+            background: #38BDF8;
+            margin-top: 20px;
+        }
+
+        .switches {
+            display: grid;
+            grid-template-columns: repeat(8, minmax(0, 1fr));
+            gap: 6px;
+            margin-top: 20px;
+        }
+
+        .switch {
+            background: #334155;
+            color: white;
+            padding: 12px 2px;
+            margin: 0;
+        }
+
+        .switch.active {
+            background: #22C55E;
+            color: #052E16;
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #172554;
+            color: #38BDF8;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 800px) {
+            .simulator-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+    </style>
+
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/final_ui.css') }}">
+
+</head>
+
+<body>
+{% include 'navigation.html' %}
+
+
+<div class="container">
+
+    
+
+    <header class="hero">
+
+        <span class="badge">REAL-LIFE MATHEMATICS</span>
+
+        <h1>Digital World Simulator</h1>
+
+        <p>
+            Discover how number bases are used
+            in computers and digital devices.
+        </p>
+
+    </header>
+
+    <div class="simulator-grid">
+
+        <!-- TEXT TO BINARY -->
+
+        <div class="simulator-card">
+
+            <h2>01. Text to Binary</h2>
+
+            <p>
+                Discover how computers represent text
+                using binary numbers.
+            </p>
+
+            <label for="text-input">Enter Text</label>
+
+            <input id="text-input"
+                   maxlength="200"
+                   placeholder="Example: HELLO">
+
+            <button onclick="textToBinary()">
+                Convert to Binary
+            </button>
+
+            <div class="output" id="binary-output">
+                Your result will appear here.
+            </div>
+
+        </div>
+
+
+        <!-- BINARY TO TEXT -->
+
+        <div class="simulator-card">
+
+            <h2>02. Binary to Text</h2>
+
+            <p>
+                Decode binary information into
+                readable text.
+            </p>
+
+            <label for="binary-input">Enter Binary</label>
+
+            <input id="binary-input"
+                   maxlength="7200"
+                   placeholder="01001000 01001001">
+
+            <button onclick="binaryToText()">
+                Decode Binary
+            </button>
+
+            <div class="output" id="text-output">
+                Your result will appear here.
+            </div>
+
+        </div>
+
+
+        <!-- RGB COLOUR CONVERTER -->
+
+        <div class="simulator-card">
+
+            <h2>03. RGB Colour Converter</h2>
+
+            <p>
+                Learn how hexadecimal numbers
+                represent digital colours.
+            </p>
+
+            <label for="red">Red (0 - 255)</label>
+
+            <input type="number" id="red"
+                   min="0" max="255" value="56">
+
+            <br><br>
+
+            <label for="green">Green (0 - 255)</label>
+
+            <input type="number" id="green"
+                   min="0" max="255" value="189">
+
+            <br><br>
+
+            <label for="blue">Blue (0 - 255)</label>
+
+            <input type="number" id="blue"
+                   min="0" max="255" value="248">
+
+            <button onclick="convertColour()">
+                Convert Colour
+            </button>
+
+            <div class="colour-preview"
+                 id="colour-preview">
+            </div>
+
+            <div class="output" id="colour-output">
+                HEX: #38BDF8
+            </div>
+
+        </div>
+
+
+        <!-- DIGITAL SWITCH SIMULATOR -->
+
+        <div class="simulator-card">
+
+            <h2>04. Digital Switch Simulator</h2>
+
+            <p>
+                Click the switches to understand
+                how binary digits represent numbers.
+            </p>
+
+            <div class="switches" id="switches">
+            </div>
+
+            <div class="output" id="switch-output">
+            </div>
+
+            <button class="reset-button"
+                    onclick="resetSwitches()">
+                Reset Switches
+            </button>
+
+        </div>
+
+    </div>
+
+    <footer>
+
+        <h3>BaseSmart AI</h3>
+
+        <p>Introduction to Artificial Intelligence</p>
+
+        <p>BNR28402 | UTHM</p>
+
+    </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/simulator.js') }}">
+</script>
+
+</body>
+</html>

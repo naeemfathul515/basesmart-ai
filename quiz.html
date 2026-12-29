@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Interactive Quiz | BaseSmart AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .quiz-box {
+            max-width: 800px;
+            margin: 35px auto;
+            background: #111C30;
+            border: 1px solid #334155;
+            border-radius: 20px;
+            padding: 35px;
+        }
+
+        .quiz-box h2 {
+            color: #38BDF8;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navigation a {
+            background: #172554;
+            color: #38BDF8;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 10px;
+        }
+
+        .progress-container {
+            background: #334155;
+            height: 12px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 25px 0;
+        }
+
+        .progress-bar {
+            background: #38BDF8;
+            height: 100%;
+            width: 0;
+            transition: 0.3s;
+        }
+
+        .question {
+            background: #0B1120;
+            padding: 30px 15px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-size: 25px;
+            line-height: 1.6;
+        }
+
+        .feedback {
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .correct {
+            background: #052E16;
+            color: #4ADE80;
+        }
+
+        .incorrect {
+            background: #450A0A;
+            color: #F87171;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .result-card {
+            background: #0B1120;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .result-card h2 {
+            font-size: 32px;
+        }
+
+        .quiz-box[hidden],
+        [hidden] {
+            display: none !important;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 480px) {
+
+            .quiz-box {
+                padding: 20px;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .question {
+                font-size: 20px;
+            }
+
+        }
+
+    </style>
+
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/final_ui.css') }}">
+
+</head>
+
+<body>
+{% include 'navigation.html' %}
+
+
+<div class="container">
+
+    
+
+    <header class="hero">
+
+        <h1>Interactive Quiz</h1>
+
+        <p>
+            Test your knowledge and improve your
+            understanding of number bases.
+        </p>
+
+    </header>
+
+
+    <!-- QUIZ START SCREEN -->
+
+    <div class="quiz-box" id="start-screen">
+
+        <h2>Choose Your Difficulty</h2>
+
+        <p>
+            Answer 10 questions and discover your performance.
+        </p>
+
+        <div class="input-group">
+
+            <label for="difficulty">
+                Difficulty Level
+            </label>
+
+            <select id="difficulty">
+
+                <option value="Beginner">
+                    Beginner
+                </option>
+
+                <option value="Intermediate">
+                    Intermediate
+                </option>
+
+                <option value="Advanced">
+                    Advanced
+                </option>
+
+            </select>
+
+        </div>
+
+        <button onclick="startQuiz()">
+            Start Quiz
+        </button>
+
+    </div>
+
+
+    <!-- QUESTION SCREEN -->
+
+    <div class="quiz-box"
+         id="quiz-screen"
+         hidden>
+
+        <h2 id="level-display"></h2>
+
+        <p id="question-counter"></p>
+
+        <div class="progress-container">
+
+            <div class="progress-bar"
+                 id="progress-bar">
+            </div>
+
+        </div>
+
+        <div class="question"
+             id="question-text">
+        </div>
+
+        <form id="answer-form">
+
+            <div class="input-group">
+
+                <label for="answer">
+                    Your Answer
+                </label>
+
+                <input type="text"
+                       id="answer"
+                       maxlength="64"
+                       autocomplete="off"
+                       placeholder="Enter your answer">
+
+            </div>
+
+            <button type="submit"
+                    id="submit-button">
+
+                Submit Answer
+
+            </button>
+
+        </form>
+
+        <div class="feedback"
+             id="feedback"
+             hidden>
+        </div>
+
+        <button onclick="nextQuestion()"
+                id="next-button"
+                hidden>
+
+            Next Question
+
+        </button>
+
+    </div>
+
+
+    <!-- RESULT SCREEN -->
+
+    <div class="quiz-box"
+         id="result-screen"
+         hidden>
+
+        <h2>Quiz Completed!</h2>
+
+        <p>Your learning performance is shown below.</p>
+
+        <div class="result-grid">
+
+            <div class="result-card">
+
+                <p>Correct Answers</p>
+
+                <h2 id="correct-result">0</h2>
+
+            </div>
+
+            <div class="result-card">
+
+                <p>Incorrect Answers</p>
+
+                <h2 id="incorrect-result">0</h2>
+
+            </div>
+
+            <div class="result-card">
+
+                <p>Accuracy</p>
+
+                <h2 id="accuracy-result">0%</h2>
+
+            </div>
+
+            <div class="result-card">
+
+                <p>Average Response Time</p>
+
+                <h2 id="time-result">0s</h2>
+
+            </div>
+
+        </div>
+
+        <p id="performance-message"></p>
+
+        <p id="save-message"></p>
+
+        <button onclick="restartQuiz()">
+
+            Try Another Quiz
+
+        </button>
+
+    </div>
+
+    <footer>
+
+        <h3>BaseSmart AI</h3>
+
+        <p>Introduction to Artificial Intelligence</p>
+
+        <p>BNR28402 | UTHM</p>
+
+    </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/quiz.js') }}">
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+
+<nav class="site-navigation" aria-label="Main navigation">
+
+    <div class="nav-inner">
+
+        <a href="/" class="brand">
+            BaseSmart <span>AI</span>
+        </a>
+
+        <div class="nav-links">
+
+            {% for path, label in [
+                ('/', 'Converter'),
+                ('/simulator', 'Digital World'),
+                ('/quiz', 'Quiz'),
+                ('/ai', 'AI Assistant'),
+                ('/dashboard', 'Dashboard'),
+                ('/learn', 'Learn')
+            ] %}
+
+            <a href="{{ path }}"
+               class="{{ 'active' if request.path == path else '' }}"
+               {% if request.path == path %}
+               aria-current="page"
+               {% endif %}>
+
+                {{ label }}
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</nav>
